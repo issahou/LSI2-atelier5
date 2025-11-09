@@ -1,0 +1,16 @@
+com\fstt\rest\CarburantRest.class
+com\fstt\repository\StationRepository.class
+com\fstt\service\DatabaseInitializer.class
+com\fstt\Main.class
+com\fstt\service\StationService.class
+com\fstt\entity\HistoCarb.class
+com\fstt\rest\CorsFilter.class
+com\fstt\rest\StationRest.class
+com\fstt\repository\CarburantRepository.class
+com\fstt\rest\HistoCarbRest.class
+com\fstt\repository\HistoCarbRepository.class
+com\fstt\service\CarburantService.class
+com\fstt\entity\Station.class
+com\fstt\entity\Carburant.class
+com\fstt\service\HistoCarbService.class
+com\fstt\JAXRSConfiguration.class

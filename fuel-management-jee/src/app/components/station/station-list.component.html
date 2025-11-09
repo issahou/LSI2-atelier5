@@ -1,0 +1,76 @@
+<div class="container mt-4">
+  <h2>Gestion des Stations</h2>
+  
+  <button class="btn btn-primary mb-3" (click)="showAddForm()">
+    + Ajouter une Station
+  </button>
+
+  <!-- Formulaire -->
+  <div class="card mb-4" *ngIf="showForm">
+    <div class="card-header">
+      {{ isEditing ? 'Modifier la Station' : 'Nouvelle Station' }}
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="saveStation()">
+        <div class="mb-3">
+          <label class="form-label">Nom</label>
+          <input type="text" class="form-control" [(ngModel)]="stationForm.nom" 
+                 name="nom" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Adresse</label>
+          <input type="text" class="form-control" [(ngModel)]="stationForm.adresse" 
+                 name="adresse">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Ville</label>
+          <input type="text" class="form-control" [(ngModel)]="stationForm.ville" 
+                 name="ville">
+        </div>
+        <button type="submit" class="btn btn-success me-2">
+          {{ isEditing ? 'Modifier' : 'Créer' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancelForm()">
+          Annuler
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Liste des stations -->
+  <div class="card">
+    <div class="card-header">Liste des Stations</div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Adresse</th>
+            <th>Ville</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let station of stations" 
+              [class.table-active]="station === selectedStation">
+            <td>{{ station.id }}</td>
+            <td>{{ station.nom }}</td>
+            <td>{{ station.adresse }}</td>
+            <td>{{ station.ville }}</td>
+            <td>
+              <button class="btn btn-warning btn-sm me-1" 
+                      (click)="showEditForm(station)">
+                ✏️
+              </button>
+              <button class="btn btn-danger btn-sm" 
+                      (click)="deleteStation(station.id!)">
+                🗑️
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
